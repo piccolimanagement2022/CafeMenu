@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Piccoli Cafe Menu</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background: white;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        header {
+            text-align: center;
+            padding: 20px;
+            background: white;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .header-image {
+            width: 100%;
+            max-width: 500px;
+            height: auto;
+            margin: 0 auto;
+            display: block;
+        }
+        
+        .language-selector {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .lang-btn {
+            padding: 10px 25px;
+            background-color: #f8f8f8;
+            border: 2px solid #9be2c0;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            color: #555;
+        }
+        
+        .lang-btn:hover {
+            background-color: #f0f0f0;
+        }
+        
+        .lang-btn.active {
+            background-color: #9be2c0;
+            color: white;
+        }
+        
+        .menu-image {
+            display: none;
+            width: 100%;
+            padding: 20px;
+        }
+        
+        .menu-image.active {
+            display: block;
+        }
+        
+        .menu-image img {
+            width: 100%;
+            height: auto;
+            border-radius: 4px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #777;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 600px) {
+            .lang-btn {
+                padding: 8px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <!-- Replace with your header image -->
+            <img src="PICCOLI CAFE LOGO.png" alt="Piccoli Cafe" class="header-image">
+            <div class="language-selector">
+                <button class="lang-btn active" data-lang="en">English</button>
+                <button class="lang-btn" data-lang="ar">العربية</button>
+            </div>
+        </header>
+        
+        <div id="english-menu" class="menu-image active">
+            <!-- Replace with your actual English menu image path -->
+            <img src="A4 Menu_Eng_Arabic_2.png" alt="English Menu">
+        </div>
+        
+        <div id="arabic-menu" class="menu-image">
+            <!-- Replace with your actual Arabic menu image path -->
+            <img src="A4 Menu_Eng_Arabic_1.png" alt="Arabic Menu">
+        </div>
+        
+        <footer>
+            <p>Scan QR Code to View Menu | Piccoli Cafe &copy; 2023</p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const langButtons = document.querySelectorAll('.lang-btn');
+            const englishMenu = document.getElementById('english-menu');
+            const arabicMenu = document.getElementById('arabic-menu');
+            
+            // Function to switch language
+            function switchLanguage(lang) {
+                // Update active button
+                langButtons.forEach(btn => {
+                    if (btn.getAttribute('data-lang') === lang) {
+                        btn.classList.add('active');
+                    } else {
+                        btn.classList.remove('active');
+                    }
+                });
+                
+                // Show appropriate menu image
+                if (lang === 'en') {
+                    englishMenu.classList.add('active');
+                    arabicMenu.classList.remove('active');
+                } else {
+                    englishMenu.classList.remove('active');
+                    arabicMenu.classList.add('active');
+                }
+                
+                // Store language preference
+                localStorage.setItem('preferredLanguage', lang);
+            }
+            
+            // Add event listeners to language buttons
+            langButtons.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const lang = this.getAttribute('data-lang');
+                    switchLanguage(lang);
+                });
+            });
+            
+            // Check for stored language preference
+            const storedLang = localStorage.getItem('preferredLanguage');
+            if (storedLang) {
+                switchLanguage(storedLang);
+            } else {
+                // Default to English
+                switchLanguage('en');
+            }
+        });
+    </script>
+</body>
+</html>
